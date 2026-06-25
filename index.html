@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEISAN 計算 — Precision Financial Calculator</title>
+  <meta name="description" content="KEISAN is the premier financial calculator platform built for precision, clarity, and purposeful calculation. Loan, compound interest, ROI, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░░ STONE TEXTURE CANVAS ░░░ -->
+  <canvas id="stoneCanvas" aria-hidden="true"></canvas>
+
+  <!-- ░░░ NAVIGATION ░░░ -->
+  <header class="nav-header" id="nav-header">
+    <nav class="nav-container" role="navigation" aria-label="Main Navigation">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo" aria-label="KEISAN Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="1.5" width="23" height="23" rx="0.5" transform="rotate(45 18 1.5)" fill="none" stroke="#1C1C1C" stroke-width="1.2"/>
+            <line x1="18" y1="6" x2="18" y2="30" stroke="#1C1C1C" stroke-width="1.0"/>
+            <line x1="6" y1="18" x2="30" y2="18" stroke="#1C1C1C" stroke-width="1.0"/>
+            <rect x="14.5" y="14.5" width="7" height="7" fill="#C0392B" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">KEISAN</span>
+          <span class="logo-kanji">計算</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#" class="nav-link" id="nav-calculators">Calculators</a></li>
+        <li><a href="#" class="nav-link" id="nav-insights">Insights</a></li>
+        <li><a href="#" class="nav-link" id="nav-tools">Tools</a></li>
+        <li><a href="#" class="nav-link" id="nav-about">About</a></li>
+      </ul>
+
+      <!-- Nav CTA -->
+      <div class="nav-actions">
+        <a href="#" class="nav-btn-ghost" id="nav-login">Sign In</a>
+        <a href="#" class="nav-btn-solid" id="nav-start">Start Free</a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button class="nav-mobile-toggle" aria-label="Toggle mobile menu" id="mobile-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <!-- Thin accent rule -->
+    <div class="nav-rule" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="mobile-menu-inner">
+      <a href="#" class="mobile-link">Calculators</a>
+      <a href="#" class="mobile-link">Insights</a>
+      <a href="#" class="mobile-link">Tools</a>
+      <a href="#" class="mobile-link">About</a>
+      <a href="#" class="mobile-link mobile-link--cta">Start Free</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ░░░ HERO SECTION ░░░ -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+
+      <!-- Left: Typography -->
+      <div class="hero-left">
+        <div class="hero-eyebrow" aria-label="Tagline">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow-text">Precision. Clarity. Purpose.</span>
+        </div>
+
+        <h1 class="hero-heading" id="hero-heading">
+          Financial<br />
+          <em>Clarity</em><br />
+          Refined.
+        </h1>
+
+        <p class="hero-subtext">
+          A new standard in financial computation. KEISAN distills complexity into pure, purposeful calculation — designed for those who demand precision without compromise.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#calculator" class="btn-primary" id="hero-cta-primary">
+            <span>Begin Calculating</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#" class="btn-ghost" id="hero-cta-secondary">Explore Tools</a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-num">12+</span>
+            <span class="trust-label">Calculator types</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div class="trust-item">
+            <span class="trust-num">99.9%</span>
+            <span class="trust-label">Accuracy rate</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div class="trust-item">
+            <span class="trust-num">50k+</span>
+            <span class="trust-label">Professionals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Calculator Interface -->
+      <div class="hero-right">
+        <div class="calc-shell" id="calculator" role="application" aria-label="Financial Calculator">
+
+          <!-- Calculator Mode Tabs -->
+          <div class="calc-tabs" role="tablist" aria-label="Calculator Mode">
+            <button class="calc-tab calc-tab--active" role="tab" aria-selected="true" id="tab-loan" data-mode="loan">Loan</button>
+            <button class="calc-tab" role="tab" aria-selected="false" id="tab-compound" data-mode="compound">Compound</button>
+            <button class="calc-tab" role="tab" aria-selected="false" id="tab-roi" data-mode="roi">ROI</button>
+          </div>
+
+          <!-- Display -->
+          <div class="calc-display" aria-live="polite" aria-atomic="true">
+            <div class="calc-display-label" id="display-label">Monthly Payment</div>
+            <div class="calc-display-value" id="display-value">¥ 0.00</div>
+            <div class="calc-display-sub" id="display-sub">Enter values below</div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="calc-inputs" id="calc-inputs">
+
+            <!-- Loan Mode Inputs -->
+            <div class="input-group" id="input-loan-amount">
+              <label class="input-label" for="loan-amount">Principal Amount</label>
+              <div class="input-wrapper">
+                <span class="input-prefix">¥</span>
+                <input type="number" id="loan-amount" class="calc-input" placeholder="1,000,000" min="0" aria-describedby="loan-amount-hint" />
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group" id="input-interest-rate">
+                <label class="input-label" for="interest-rate">Interest Rate</label>
+                <div class="input-wrapper">
+                  <input type="number" id="interest-rate" class="calc-input" placeholder="3.5" step="0.1" min="0" max="100" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+              <div class="input-group" id="input-loan-term">
+                <label class="input-label" for="loan-term">Term</label>
+                <div class="input-wrapper">
+                  <input type="number" id="loan-term" class="calc-input" placeholder="30" min="1" max="50" />
+                  <span class="input-suffix">yr</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider -->
+            <div class="input-group" id="input-slider-group">
+              <label class="input-label" for="rate-slider">Rate Adjustment</label>
+              <input type="range" id="rate-slider" class="calc-slider" min="0.1" max="15" step="0.1" value="3.5" aria-label="Interest rate slider" />
+              <div class="slider-labels" aria-hidden="true">
+                <span>0.1%</span><span>15%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculate Button -->
+          <button class="calc-btn" id="calc-btn" aria-label="Calculate result">
+            <span class="calc-btn-text">Calculate</span>
+            <span class="calc-btn-kanji" aria-hidden="true">計算</span>
+          </button>
+
+          <!-- Results Breakdown -->
+          <div class="calc-breakdown" id="calc-breakdown" aria-label="Calculation breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">Total Payment</span>
+              <span class="breakdown-value" id="bd-total">—</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Total Interest</span>
+              <span class="breakdown-value breakdown-value--accent" id="bd-interest">—</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Principal Ratio</span>
+              <span class="breakdown-value" id="bd-ratio">—</span>
+            </div>
+          </div>
+
+          <!-- Mini Chart -->
+          <div class="calc-chart-wrap" aria-hidden="true">
+            <canvas id="chartCanvas" width="360" height="80"></canvas>
+          </div>
+
+          <!-- Decorative corner marks -->
+          <div class="corner-mark corner-mark--tl" aria-hidden="true"></div>
+          <div class="corner-mark corner-mark--tr" aria-hidden="true"></div>
+          <div class="corner-mark corner-mark--bl" aria-hidden="true"></div>
+          <div class="corner-mark corner-mark--br" aria-hidden="true"></div>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="calc-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#C0392B" stroke-width="1"/>
+            <path d="M6 10L9 13L14 7" stroke="#C0392B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>ISO-Certified Accuracy</span>
+        </div>
+      </div>
+
+      <!-- Decorative grid overlay -->
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+    </section>
+
+    <!-- ░░░ FEATURES / TOOLS SECTION ░░░ -->
+    <section class="features" id="features" aria-labelledby="features-heading">
+      <div class="features-container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>Our Instruments</span>
+          </div>
+          <h2 class="section-heading" id="features-heading">Twelve Precision Tools.<br/><em>One Platform.</em></h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" id="fc-loan">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="1.5" stroke="#1C1C1C" stroke-width="1.2"/><path d="M3 10h18" stroke="#1C1C1C" stroke-width="1.2"/><path d="M7 14h4" stroke="#C0392B" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">Loan Calculator</h3>
+            <p class="feature-desc">Amortization schedules, monthly breakdowns, and full payment timelines for any loan structure.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="feature-card feature-card--accent" id="fc-compound">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 18L8 12L12 14L16 8L20 6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="1.5" fill="white"/></svg>
+            </div>
+            <h3 class="feature-title">Compound Interest</h3>
+            <p class="feature-desc">Project growth over time with customisable compounding frequencies and contribution modeling.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="feature-card" id="fc-roi">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#1C1C1C" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="5" stroke="#C0392B" stroke-width="1"/></svg>
+            </div>
+            <h3 class="feature-title">ROI Analysis</h3>
+            <p class="feature-desc">Return on investment calculations with net present value, IRR, and payback period metrics.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="feature-card" id="fc-tax">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="1.5" stroke="#1C1C1C" stroke-width="1.2"/><path d="M8 8h8M8 12h5M8 16h3" stroke="#1C1C1C" stroke-width="1.0" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">Tax Estimator</h3>
+            <p class="feature-desc">Marginal and effective tax rate estimation with bracket-by-bracket breakdowns.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="feature-card" id="fc-retire">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1C1C1C" stroke-width="1.2"/><path d="M12 7v5l3 2" stroke="#C0392B" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">Retirement Planner</h3>
+            <p class="feature-desc">Model your retirement corpus with inflation-adjusted projections and withdrawal strategies.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="feature-card" id="fc-currency">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 16L12 8L17 16" stroke="#1C1C1C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13h8" stroke="#1C1C1C" stroke-width="1.0" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="feature-title">Currency Converter</h3>
+            <p class="feature-desc">Real-time currency conversion with historical rate charts across 150+ global currencies.</p>
+            <a href="#" class="feature-link">Compute <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ PHILOSOPHY BAND ░░░ -->
+    <section class="philosophy" id="philosophy" aria-label="Brand Philosophy">
+      <div class="philosophy-inner">
+        <blockquote class="philosophy-quote">
+          <p>"In calculation as in life — remove what is unnecessary, and what remains is true."</p>
+          <footer class="philosophy-attr">— The KEISAN Philosophy</footer>
+        </blockquote>
+        <div class="philosophy-kanji-deco" aria-hidden="true">精</div>
+      </div>
+    </section>
+
+    <!-- ░░░ HOW IT WORKS ░░░ -->
+    <section class="how-it-works" id="how-it-works" aria-labelledby="hiw-heading">
+      <div class="hiw-container">
+        <div class="section-header section-header--centered">
+          <div class="section-eyebrow section-eyebrow--centered">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>The Method</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="section-heading" id="hiw-heading">Three Steps to<br/><em>Perfect Clarity</em></h2>
+        </div>
+        <div class="hiw-steps">
+          <div class="hiw-step" id="hiw-step-1">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-content">
+              <h3 class="step-title">Choose your instrument</h3>
+              <p class="step-desc">Select from twelve purpose-built financial calculators, each refined for a specific calculation discipline.</p>
+            </div>
+          </div>
+          <div class="hiw-connector" aria-hidden="true"></div>
+          <div class="hiw-step" id="hiw-step-2">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-content">
+              <h3 class="step-title">Input your parameters</h3>
+              <p class="step-desc">Enter your financial variables with precision. Our interface validates each input in real-time.</p>
+            </div>
+          </div>
+          <div class="hiw-connector" aria-hidden="true"></div>
+          <div class="hiw-step" id="hiw-step-3">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-content">
+              <h3 class="step-title">Receive precise results</h3>
+              <p class="step-desc">Instant, ISO-certified results with full breakdowns, exportable reports, and visual data representations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░░ FOOTER ░░░ -->
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer-rule-top" aria-hidden="true"></div>
+
+    <div class="footer-container">
+
+      <!-- Footer Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="18" y="1.5" width="23" height="23" rx="0.5" transform="rotate(45 18 1.5)" fill="none" stroke="#F5F2EE" stroke-width="1.2"/>
+            <line x1="18" y1="6" x2="18" y2="30" stroke="#F5F2EE" stroke-width="1.0"/>
+            <line x1="6" y1="18" x2="30" y2="18" stroke="#F5F2EE" stroke-width="1.0"/>
+            <rect x="14.5" y="14.5" width="7" height="7" fill="#C0392B" opacity="0.85"/>
+          </svg>
+          <span class="footer-logo-text">KEISAN</span>
+          <span class="footer-logo-kanji" aria-label="Keisan in Japanese">計算</span>
+        </div>
+        <p class="footer-tagline">Precision financial calculation,<br/>refined to its purest form.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Twitter / X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.3"/><path d="M7 10v7M7 7v.5M12 17v-4c0-1.5 1-2 2-2s2 .5 2 2v4M12 10v7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.3"/><path d="M9 19c0-2 1-4 3-4s3 2 3 4M9 8.5C9 7 10 6 12 6s3 1 3 2.5-1 3-3 3-3-1.5-3-3z" stroke="currentColor" stroke-width="1.1"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Nav Columns -->
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <div class="footer-col">
+          <h4 class="footer-col-heading">Calculators</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#" class="footer-link">Loan Calculator</a></li>
+            <li><a href="#" class="footer-link">Compound Interest</a></li>
+            <li><a href="#" class="footer-link">ROI Analysis</a></li>
+            <li><a href="#" class="footer-link">Tax Estimator</a></li>
+            <li><a href="#" class="footer-link">Retirement Planner</a></li>
+            <li><a href="#" class="footer-link">Currency Converter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-heading">Platform</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#" class="footer-link">API Access</a></li>
+            <li><a href="#" class="footer-link">Embed Tools</a></li>
+            <li><a href="#" class="footer-link">Mobile App</a></li>
+            <li><a href="#" class="footer-link">Export Reports</a></li>
+            <li><a href="#" class="footer-link">Integrations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-heading">Resources</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#" class="footer-link">Documentation</a></li>
+            <li><a href="#" class="footer-link">Formula Library</a></li>
+            <li><a href="#" class="footer-link">Financial Glossary</a></li>
+            <li><a href="#" class="footer-link">Blog & Insights</a></li>
+            <li><a href="#" class="footer-link">Case Studies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-heading">Company</h4>
+          <ul class="footer-col-links" role="list">
+            <li><a href="#" class="footer-link">About KEISAN</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Press Kit</a></li>
+            <li><a href="#" class="footer-link">Contact</a></li>
+            <li><a href="#" class="footer-link">Partners</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom-rule" aria-hidden="true"></div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="footer-copy">© 2026 KEISAN Financial Technologies. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#" class="footer-legal-link">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="#" class="footer-legal-link">Terms of Service</a>
+          <span aria-hidden="true">·</span>
+          <a href="#" class="footer-legal-link">Cookie Preferences</a>
+        </div>
+        <p class="footer-iso">ISO 9001:2015 Certified <span class="iso-dot" aria-hidden="true">●</span> Precision Guaranteed</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
